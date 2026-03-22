@@ -1,0 +1,5 @@
+# Requirements for Agent Tool Evaluation Documentation
+#
+# This project requires the agent-tool-spec package for evaluation functionality.
+#
+agent-tool-spec
