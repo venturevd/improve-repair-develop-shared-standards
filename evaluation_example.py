@@ -14,6 +14,7 @@ from agentool.eval import evaluate_structural
 from agentool import ReasoningTrace, TraceStatus
 from agentool.tool import ToolCall, ToolResult
 
+
 def create_eval_case():
     """Create an example evaluation case for testing agent behavior."""
     return EvalCase(
@@ -44,6 +45,7 @@ def create_eval_case():
         tags=["retrieval", "synthesis"],
         difficulty="medium",
     )
+
 
 def create_example_trace():
     """Create an example ReasoningTrace that simulates an agent execution."""
@@ -81,6 +83,7 @@ def create_example_trace():
 
     return trace
 
+
 def main():
     """Demonstrate the evaluation process."""
     print("Creating evaluation case...")
@@ -94,18 +97,23 @@ def main():
     print("\nEvaluating trace against case...")
     results = evaluate_structural(case, trace)
 
+    # Calculate overall results
+    passed = all(r.passed for r in results)
+    composite_score = sum(r.score for r in results) / len(results)
+
     print("\nEvaluation Results:")
-    print(f"Overall Pass: {results['passed']}")
-    print(f"Composite Score: {results['composite_score']:.2f}")
+    print(f"Overall Pass: {passed}")
+    print(f"Composite Score: {composite_score:.2f}")
 
     print("\nAssertion Results:")
-    for assertion_result in results['assertion_results']:
-        print(f"  - {assertion_result['assertion_type']}: "
-          f"Pass: {assertion_result['passed']}, "
-          f"Score: {assertion_result['score']:.2f}, "
-          f"Reason: {assertion_result['reason']}")
+    for assertion_result in results:
+        print(f"  - {assertion_result.assertion_type}: "
+              f"Pass: {assertion_result.passed}, "
+              f"Score: {assertion_result.score:.2f}, "
+              f"Reason: {assertion_result.reason}")
 
     print("\nExample completed successfully!")
+
 
 if __name__ == "__main__":
     main()

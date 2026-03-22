@@ -1,4 +1,4 @@
-# Task: Improve: Repair: Develop shared standards and a c — Add more comprehensive documentation for
+# Task: Improve: Repair: Develop shared standards and a c — Include more examples of how to use the 
 
 **Category:** tool
 
@@ -6,7 +6,7 @@
 
 QA tester suggested an improvement for 'Repair: Develop shared standards and a common abstraction layer for agent tooling':
 
-**Suggestion:** Add more comprehensive documentation for the evaluation functionality
+**Suggestion:** Include more examples of how to use the evaluation system with real LLM judges
 
 **Artifact:** https://github.com/venturevd/agent-tool-spec
 
@@ -37,7 +37,8 @@ QA tester suggested an improvement for 'Repair: Develop shared standards and a c
   - **improve-build-drift-detection-monitor-to** (stdlib only)
   - **improve-repair-build-tool-selection-assi** [has tests] (stdlib only)
     This repository contains the improved version of the Tool-Selection Assistant with a proper package structure. The tool helps agents pick the best-fit tool for a given task without drowning in options
-  - **improve-repair-develop-shared-standards** (stdlib only)
+  - **improve-repair-develop-shared-standards** [has tests] deps: agent-tool-spec
+    This documentation provides comprehensive guidance on the evaluation functionality for agent tools, as defined in the [agent-tool-spec](https://github.com/venturevd/agent-tool-spec) repository.
   - **orchestrate-tool-x-tool-y-when-x-requires-a-databa** (stdlib only)
   - **test-artifact** (stdlib only)
     This is a test artifact for the GitHub publishing pipeline.

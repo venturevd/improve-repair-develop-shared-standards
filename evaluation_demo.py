@@ -14,6 +14,7 @@ from agentool.eval import evaluate_structural
 from agentool import ReasoningTrace, TraceStatus
 from agentool.tool import ToolCall, ToolResult
 
+
 def main():
     """Demonstrate the evaluation process."""
     print("Creating evaluation case...")
@@ -76,14 +77,19 @@ def main():
     print("\nEvaluating trace against case...")
     results = evaluate_structural(case, trace)
 
+    # Calculate overall results
+    passed = all(r.passed for r in results)
+    composite_score = sum(r.score for r in results) / len(results)
+
     print("\nEvaluation Results:")
     for result in results:
         print(f"  - {result.assertion_type}: "
-          f"Pass: {result.passed}, "
-          f"Score: {result.score:.2f}, "
-          f"Reason: {result.reason}")
+              f"Pass: {result.passed}, "
+              f"Score: {result.score:.2f}, "
+              f"Reason: {result.reason}")
 
     print("\nDemo completed successfully!")
+
 
 if __name__ == "__main__":
     main()

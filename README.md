@@ -109,6 +109,33 @@ for result in results:
     print(f"  - {result.assertion_type}: Pass: {result.passed}, Score: {result.score:.2f}, Reason: {result.reason}")
 ```
 
+### Example: Using LLM Judges
+
+```python
+from agentool import EvalCase, Assertion, AssertionType
+from agentool.llm_judge import LLMJudge
+
+# Create an LLM judge
+judge = LLMJudge(model_name="text-davinci-003", temperature=0.7)
+
+# Use the judge to evaluate a property
+result = judge.evaluate(
+    prompt="Does this output contain a proper sentiment analysis?",
+    task="property_evaluation"
+)
+
+print(f"Decision: {result['decision']}")
+print(f"Explanation: {result['explanation']}")
+```
+
+### Complete Example with LLM Judges
+
+See the full example in `evaluation_with_llm_judges.py` which demonstrates:
+1. Creating an EvalCase with LLM judge assertions
+2. Generating a ReasoningTrace with LLM judge calls
+3. Evaluating the trace against the case
+4. Using LLM judges for advanced content evaluation
+
 ## Best Practices
 
 1. **Be Specific**: Use precise property descriptions in output assertions
@@ -124,6 +151,34 @@ for result in results:
 3. **Groundedness**: Verify that claims are supported by evidence
 4. **Efficiency**: Monitor token usage and tool call patterns
 5. **Compliance**: Ensure agents follow organizational guidelines or legal requirements
+6. **LLM Judge Integration**: Use LLM judges for advanced content evaluation and validation
+
+## LLM Judge Integration
+
+LLM judges can be used to enhance evaluation by providing advanced content analysis. They can:
+- Verify complex output properties
+- Check for sentiment, tone, or style compliance
+- Validate factual claims against knowledge bases
+- Provide nuanced evaluations that go beyond simple pattern matching
+
+### Example: Using LLM Judges
+
+```python
+from agentool import EvalCase, Assertion, AssertionType
+from agentool.llm_judge import LLMJudge
+
+# Create an LLM judge
+judge = LLMJudge(model_name="text-davinci-003", temperature=0.7)
+
+# Use the judge to evaluate a property
+result = judge.evaluate(
+    prompt="Does this output contain a proper sentiment analysis?",
+    task="property_evaluation"
+)
+
+print(f"Decision: {result['decision']}")
+print(f"Explanation: {result['explanation']}")
+```
 
 ## References
 
